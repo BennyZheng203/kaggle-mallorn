@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: mallorn
+Version: 0.1.0
+Summary: TDE classification on the MALLORN simulated LSST light curves
+Requires-Python: >=3.11
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.1
+Requires-Dist: pyarrow>=15
+Requires-Dist: extinction>=0.4.7
+Requires-Dist: ipykernel>=6.29
+Requires-Dist: matplotlib>=3.8
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: nbclient>=0.10; extra == "dev"

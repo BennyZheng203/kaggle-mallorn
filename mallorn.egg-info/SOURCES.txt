@@ -1,0 +1,9 @@
+pyproject.toml
+mallorn/__init__.py
+mallorn/data.py
+mallorn.egg-info/PKG-INFO
+mallorn.egg-info/SOURCES.txt
+mallorn.egg-info/dependency_links.txt
+mallorn.egg-info/requires.txt
+mallorn.egg-info/top_level.txt
+tests/test_data.py
