@@ -135,7 +135,7 @@ def colour_features(model):
 
 
 def crossing_time(model, band, fraction, direction):
-    # Rest-frame days from peak until the GP flux first drops below `fraction` of peak.
+    # Rest-frame days from peak until the GP flux first drops below 'fraction' of peak.
     flux = model.mean[band]
     peak = flux[model.i_peak]
     indices = range(model.i_peak, -1, -1) if direction == "before" else range(model.i_peak, len(flux))
@@ -146,7 +146,7 @@ def crossing_time(model, band, fraction, direction):
 
 
 def flare_window(model, band, direction, floor, max_days):
-    # Grid indices from the peak outwards, for as long as the flux stays above `floor` x peak.
+    # Grid indices from the peak outwards, for as long as the flux stays above 'floor' x peak.
     flux, phase = model.mean[band], model.phase
     peak = flux[model.i_peak]
     step = -1 if direction == "before" else 1
@@ -439,10 +439,10 @@ def extract_features(object_id, lc, row):
 
 
 def build_features(lcs, meta, n_jobs=-1):
-    """Features of every object in `meta`, with `SpecType` and `target` joined on where present.
+    """Features of every object in 'meta', with 'SpecType' and 'target' joined on where present.
 
-    `lcs` maps object_id to its observations (see `lightcurves`). The distance
-    modulus is recomputed from `meta["Z"]`, so a changed `Z` changes every
+    'lcs' maps object_id to its observations (see 'lightcurves'). The distance
+    modulus is recomputed from 'meta["Z"]', so a changed 'Z' changes every
     redshift-dependent feature.
     """
     meta = meta.assign(distmod=distance_modulus(meta["Z"]))
@@ -469,10 +469,10 @@ LABEL_COLUMNS = ["SpecType", "target", "error"]
 def redundant_columns(features: pd.DataFrame, threshold: float = 0.995) -> tuple[list[str], pd.DataFrame]:
     """Constant features, and features that duplicate an earlier one (notebook 02, section 10).
 
-    A pair is a duplicate when |Spearman rho| > `threshold` on the given objects
+    A pair is a duplicate when |Spearman rho| > 'threshold' on the given objects
     and the two are missing on the same objects (to within 1%); the feature that
     comes first is kept. Returns the constant columns and a table of the
-    duplicates (`dropped`, `duplicate of`, `spearman ρ`).
+    duplicates ('dropped', 'duplicate of', 'spearman ρ').
     """
     columns = [c for c in features.columns if c not in LABEL_COLUMNS]
     values = features[columns].replace([np.inf, -np.inf], np.nan)

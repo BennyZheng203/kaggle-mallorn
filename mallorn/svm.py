@@ -1,19 +1,14 @@
 """The coupled SVM: a one-vs-one RBF SVM on the five class groups, turned into P(TDE).
 
-1. The features are rank-normalised (`RankNormal`): each is mapped through its
+1. The features are rank-normalised ('RankNormal'): each is mapped through its
    empirical quantiles onto a standard normal and standardised, missing values
-   become 0 with a 0/1 `<name>_missing` column, so long tails and gaps cannot
+   become 0 with a 0/1 '<name>_missing' column, so long tails and gaps cannot
    dominate the kernel distances.
 2. A one-vs-one SVM gives a decision value for every pair of class groups.
 3. Each pair's decision values are Platt-calibrated (a logistic fit) on held-out
-   values from an internal 5-fold split, giving r_ij = P(i | i or j), as libsvm
-   does (implemented here because scikit-learn deprecates
-   `SVC(probability=True)` from 1.9).
+   values from an internal 5-fold split, giving r_ij = P(i | i or j)
 4. The r_ij are coupled into one probability per class group with the second
    method of Wu, Lin & Weng (2004), and the TDE one is the output.
-
-C = 10 with gamma = "scale" won a nested search over C and gamma (notebook 06
-on the `mallorn-cnn` branch).
 """
 
 from __future__ import annotations
@@ -52,7 +47,7 @@ class RankNormal(BaseEstimator, TransformerMixin):
     """Complete, scaled inputs for the SVM.
 
     The usable columns are rank-normalised and standardised, missing values are
-    set to 0 (the feature's median), and a 0/1 column `<name>_missing` is added
+    set to 0 (the feature's median), and a 0/1 column '<name>_missing' is added
     for every usable feature that had missing values in the fit data, so the
     fact that something was not measured is kept.
     """
@@ -79,7 +74,7 @@ class RankNormal(BaseEstimator, TransformerMixin):
 def couple_pairwise(r: np.ndarray) -> np.ndarray:
     """Class probabilities from pairwise ones, by the second method of Wu, Lin & Weng (2004).
 
-    `r[n, i, j]` is P(class i | class i or j) for object n (r[n, j, i] = 1 - r[n, i, j]).
+    'r[n, i, j]' is P(class i | class i or j) for object n (r[n, j, i] = 1 - r[n, i, j]).
     The coupled p minimises sum_i sum_{j != i} (r_ji p_i - r_ij p_j)^2 subject to
     sum_i p_i = 1, which is the linear system [[Q, 1], [1^T, 0]] [p, b] = [0, 1] with
     Q_ii = sum_{s != i} r_si^2 and Q_ij = -r_ji r_ij.
@@ -136,9 +131,7 @@ class CoupledProbabilities:
 
 
 class CoupledSVMClassifier:
-    """`CoupledProbabilities` as a TDE classifier: `fit(X, y)` / `predict_proba(X)[:, 1]` = P(TDE).
-
-    It is trained on the class groups, looked up in `groups` (object_id to group) for the training objects.
+    """'CoupledProbabilities' as a TDE classifier: 'fit(X, y)' / 'predict_proba(X)[:, 1]' = P(TDE).
     """
 
     def __init__(self, groups: pd.Series, C: float = 10.0, random_state: int = 0):
@@ -147,7 +140,7 @@ class CoupledSVMClassifier:
     def fit(self, X: pd.DataFrame, y: pd.Series):
         labels = self.groups.reindex(X.index)
         if labels.isna().any() or not ((labels == "TDE").to_numpy() == (np.asarray(y) == 1)).all():
-            raise ValueError("`groups` must give every training object's class group, consistent with y")
+            raise ValueError("'groups' must give every training object's class group, consistent with y")
         self.svm_ = CoupledProbabilities(C=self.C, random_state=self.random_state).fit(X, labels)
         return self
 

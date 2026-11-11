@@ -28,7 +28,7 @@ uv pip install -e mallorn-kaggle --no-deps
 ## Data
 
 The raw files are not in git.
-Download them from the mallorn-kaggle challenge on Kaggle and unpack them so that this folder holds `train_log.csv`, `test_log.csv`, `sample_submission.csv` and `split_01` to `split_20`:
+Download them from the challenge on Kaggle and unpack them so that this folder holds `train_log.csv`, `test_log.csv`, `sample_submission.csv` and `split_01` to `split_20`:
 
 ```
 mallorn-kaggle/data/mallorn-astronomical-classification-challenge/
@@ -39,7 +39,7 @@ Everything in `data/processed/` is rebuilt from it:
 ```bash
 cd mallorn-kaggle
 python -m mallorn.data        # observation tables
-python -m mallorn.features    # features_train.parquet, features_test.parquet (about 5 minutes on 10 cores)
+python -m mallorn.features    # features_train.parquet, features_test.parquet
 ```
 
 ## Predicting the test set
@@ -49,7 +49,9 @@ python -m mallorn.stack       # about 20 seconds on 10 cores
 ```
 
 fits the stack on all 3,043 labelled objects and writes `data/processed/submissions/rf_mlp_svm_stack.csv` (`object_id,prediction`, 1 for a TDE) and the probabilities beside it.
-`scripts/remote_run.sh` does everything above and runs notebook 03 (outdated), for example on another machine:
+An object is a TDE when its stacked P(TDE) is at least 0.32, which gives 388 TDEs in the test set.
+The cut that maximises cross-validated F1 on the training set (about 0.245) is printed for comparison; `--threshold` sets a different cut.
+`scripts/remote_run.sh` does everything above, for example on another machine:
 
 ```bash
 cd mallorn-kaggle

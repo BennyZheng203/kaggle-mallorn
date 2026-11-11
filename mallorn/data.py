@@ -1,18 +1,4 @@
 """Load the MALLORN challenge data into one clean observation table per set.
-
-The challenge ships each set (train, test) as a log file of object metadata
-plus light curves spread over 20 split folders. `observations(kind)` joins
-them into one long table, one row per observation:
-
-    object_id, mjd, band, wavelength, flux, flux_err, snr, flux_raw, Z, EBV, split[, target]
-
-Fluxes (uJy) are corrected for Milky Way dust the way the MALLORN demo
-notebook does it: Fitzpatrick (1999) with R_V = 3.1 at each band's effective
-wavelength, scaled by the object's E(B-V). Rows with no flux or no usable
-error are dropped. The result is cached as Parquet under data/processed/.
-
-    python -m mallorn.data          # build both caches and print a summary
-    python -m mallorn.data --refresh
 """
 
 from __future__ import annotations

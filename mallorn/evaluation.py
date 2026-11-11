@@ -1,7 +1,7 @@
 """Scoring for cross-validated TDE predictions.
 
-A *run* is the cross-validated output of one model: `oof`, its out-of-fold
-P(TDE) for every development object (a Series), and `test`, its P(TDE) for the
+A *run* is the cross-validated output of one model: 'oof', its out-of-fold
+P(TDE) for every development object (a Series), and 'test', its P(TDE) for the
 hold-out objects averaged over the fold models (an array).
 """
 
@@ -46,7 +46,7 @@ def fold_scores(run: dict, y_dev: pd.Series, folds: list) -> np.ndarray:
 
 
 def corrected_ttest(differences, test_fraction: float = 0.1) -> tuple[float, float]:
-    """Corrected resampled t-test (Nadeau & Bengio 2003) for paired per-fold score differences.
+    """Corrected resampled t-test for paired per-fold score differences to reduce overconfidence seen in regular t-tests.
 
     Cross-validation folds share most of their training data, so the variance
     of the differences is inflated by (1/k + n_validation/n_training).

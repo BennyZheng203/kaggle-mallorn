@@ -6,10 +6,8 @@
   mean-imputed features rank-transformed to a standard normal (quantile
   scaling, which tames the heavy-tailed features).
 - **SVM**: the coupled one-vs-one SVM of `mallorn.svm` (C = 10).
-- **Meta-learner**: a logistic regression on the standardised log-odds of the
-  three models' P(TDE). It is fitted on out-of-fold probabilities from an
-  inner 5-fold split, so it never learns from a probability a model made for
-  one of its own training objects.
+- **Meta-learner**: logistic regression on the standardised log-odds of the
+  three models' P(TDE).
 - **Cut**: the meta-learner is cross-fitted on the same split (fitted on 4/5
   of the out-of-fold probabilities, applied to the other 1/5), and the cut on
   the stacked P(TDE) that maximises F1 on those is kept for `predict`.
